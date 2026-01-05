@@ -1,0 +1,242 @@
+
+/* ───────── fonts ───────── */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+/* ───────── theme ───────── */
+:root{
+  --bg: #ffffff;
+
+  /* original pastel base tones */
+  --work:  #fde7b5;
+  --food:  #cfead6;
+  --run:   #cfe1ff;
+
+  /* sleep background (flat, calm) */
+  --sleep: #e6e8eb;
+
+  /* event categories (hashtag driven) */
+  --cat-default: #d1d5db; /* gray for events with no tag */
+
+  /* YOUR HEXES */
+  --cat-eth:   #023f80;
+  --cat-run:   #cdff21;
+  --cat-leet:  #000000;
+  --cat-quant: #1b3254;
+  --cat-duo:   #58CC02;
+  --cat-aldi:  #ffc20e;
+  --cat-easy:  #fe6800;
+}
+
+/* ───────── base ───────── */
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+}
+
+/* ───────── hour header (TEXT ONLY, NO LINES) ───────── */
+
+#hour-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  height: 40px;
+  background: var(--bg);
+}
+
+.hour {
+  text-align: center;
+  font-size: 12px;
+  line-height: 40px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* 🚫 REMOVE ALL GRID LINES COMPLETELY */
+.hour::before,
+.hour::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* ───────── timeline ───────── */
+
+#timeline {
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ───────── day row ───────── */
+
+.day-row {
+  position: relative;
+  background: var(--bg);
+}
+
+/* date label stays above everything */
+.day-label {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 6;
+  color: #111827;
+}
+
+/* ───────── sleep background ───────── */
+
+.sleep-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  border-radius: 10px;
+
+  background-color: transparent;
+
+  background-image: radial-gradient(
+    rgba(0, 0, 0, 0.10) 1px,
+    transparent 1px
+  );
+
+  background-size: 14px 14px;
+}
+
+/* ───────── events — LIQUID GLASS ───────── */
+
+.event {
+  position: absolute;
+  border-radius: 14px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  box-sizing: border-box;
+
+  /* IMPORTANT: no flex, so icon does NOT reserve layout space */
+  white-space: normal;
+  overflow: hidden;
+  overflow-wrap: normal;  /* don't break words */
+  word-break: normal;     /* don't split words */
+  hyphens: none;
+
+
+  /* glassmorphism */
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+
+  /* depth + polish */
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+
+  /* default (no hashtag) */
+  background: var(--cat-default);
+  color: #111827;
+
+  z-index: 5;
+}
+
+/* ───────── category icon ───────── */
+/* Absolute overlay so wrapped lines can start at icon edge */
+.event-icon{
+  position: absolute;
+  left: 10px;   /* matches .event padding-left */
+  top: 6px;     /* matches .event padding-top */
+  height: 11px; /* match text size */
+  width: auto;
+  pointer-events: none;
+}
+
+/* ✅ FIX: first line only gets indented so it doesn't sit under the icon.
+   Wrapped lines start at the normal left edge again. */
+/* default: no indent */
+.event-text{
+  display: block;
+  min-width: 0;
+  text-indent: 0;
+}
+
+/* only when an icon exists (tagged events) */
+.event .event-icon + .event-text{
+  text-indent: 18px; /* first line only */
+}
+
+
+/* ───────── hashtag category colors ───────── */
+
+.event[data-cat="eth"]{
+  background: var(--cat-eth);
+  color: #ffffff;
+}
+
+.event[data-cat="run"]{
+  background: var(--cat-run);
+  color: #111827;
+}
+
+.event[data-cat="leet"]{
+  background: var(--cat-leet);
+  color: #ffffff;
+}
+
+/* LeetCode logo is black → invert on black background so it stays visible */
+.event[data-cat="leet"] .event-icon{
+  filter: invert(1);
+}
+
+.event[data-cat="quant"]{
+  background: var(--cat-quant);
+  color: #ffffff;
+}
+
+.event[data-cat="duo"]{
+  background: var(--cat-duo);
+  color: #ffffff;
+}
+
+.event[data-cat="aldi"]{
+  background: var(--cat-aldi);
+  color: #111827;
+}
+
+.event[data-cat="easy"]{
+  background: var(--cat-easy);
+  color: #ffffff;
+}
+
+/* ───────── glass-tinted pastel colors ───────── */
+/* (kept for compatibility; not used anymore unless you manually add those classes) */
+
+.event.work {
+  background:
+    linear-gradient(
+      to bottom right,
+      rgba(253, 231, 181, 0.75),
+      rgba(253, 231, 181, 0.45)
+    );
+}
+
+.event.food {
+  background:
+    linear-gradient(
+      to bottom right,
+      rgba(207, 234, 214, 0.75),
+      rgba(207, 234, 214, 0.45)
+    );
+}
+
+.event.run {
+  background:
+    linear-gradient(
+      to bottom right,
+      rgba(207, 225, 255, 0.75),
+      rgba(207, 225, 255, 0.45)
+    );
+}
